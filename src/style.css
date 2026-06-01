@@ -1,0 +1,33 @@
+@import "tailwindcss";
+@font-face {
+  font-family: "dana";
+  src: url("../src/fonts/dana-fanum-medium.woff2");
+}
+
+@theme {
+  --font-dana: "dana";
+}
+
+@media print {
+  .day {
+    break-inside: avoid;
+    margin-bottom: 25px;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #dacbe1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

@@ -1,0 +1,153 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="/src/style.css" rel="stylesheet">
+  <title>برنامه بدنسازی</title>
+</head>
+
+<body class="font-dana bg-[#F8FAFC] relative" dir="rtl">
+
+  <!-- -->
+  <div class="bg-red-500 h-18 flex items-center lg:hidden px-2 print:hidden">
+    <span class="text-white flex items-start gap-1">
+      <img src="src/img/info.png" class="w-6" alt="">
+      برای استفاده راحت‌تر از قابلیت کشیدن حرکات، از لپ‌تاپ یا کامپیوتر استفاده کنید.
+    </span>
+  </div>
+
+  <!-- Setup -->
+  <div id="setup-page" class="w-full h-[100vh] absolute top-0 z-10 backdrop-blur-lg flex justify-center items-center">
+    <div class="w-[350px] bg-gray-200 border-3 border-gray-300 rounded-2xl p-6">
+      <p class="text-justify">سلام! <br> <br> جهت شخصی سازی و درج نام مربی یا باشگاه در برنامه ورزشی ساخته شده، لطفا نام
+        مدنظر خود را در فیلد
+        پایین وارد کنید و سپس روی گزینه <span class="text-green-600">ورود</span> کلیک کنید.</p>
+      <br>
+      <input type="text" id="coach-name"
+        class="border-2 p-2 rounded-lg mt-4 w-full text-gray-500 border-gray-500 outline-gray-500"
+        placeholder="نام مربی یا باشگاه">
+      <p id="error-name" class="text-[14px] mt-2 text-red-500"></p>
+      <div class="flex justify-end">
+        <button
+          class="p-2 px-4 mt-4 ml-4 rounded-lg bg-red-700 text-white cursor-pointer hover:bg-red-600 transition-all duration-500 no-name">
+          نمیخوام
+        </button>
+
+        <button
+          class="p-2 px-4 mt-4 rounded-lg bg-green-700 text-white cursor-pointer hover:bg-green-600 transition-all duration-500 save-name">
+          ورود
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- app -->
+  <section class="p-8 pb-0">
+    <div class="print:hidden">
+      <h1 class="text-center text-2xl font-bold">گزارش برنامه ورزشی بدنسازی</h1>
+      <p class="mt-4 text-justify lg:text-center">با کشیدن حرکت از سمت راست به سمت چپ، جدول برنامه را کامل کنید و سپس
+        روی
+        گزینه <span class="text-green-700">چاپ برنامه</span> کلیک کنید.</p>
+    </div>
+
+    <div class="mt-8 grid lg:grid-cols-[1fr_2fr] h-auto lg:h-[75vh] print:mt-0">
+      <div
+        class="print:hidden bg-[#F1F5F9] border-4 border-[#E2E8F0] p-0 overflow-y-auto overflow-x-hidden rounded-t-2xl lg:rounded-r-2xl lg:rounded-t-none relative h-[500px] lg:h-auto">
+        <div class="sticky top-0 backdrop-blur-xl p-4 pb-0 shadow-xl rounded-b-xl">
+          <div class="flex justify-between">
+            <h3 class="text-lg">لیست حرکات</h3>
+            <button id="remove-filter"
+              class="p-2 rounded-lg bg-red-700 text-white cursor-pointer hover:bg-red-600 transition-all duration-500 hidden">
+              <img class="rotate-45" src="src/img/svgexport-9.svg" alt="">
+            </button>
+          </div>
+          <hr class="mt-2 border-t-[#E2E8F0]">
+          <!-- MuscleGroups  -->
+          <div class="overflow-x-scroll w-full pb-2 lg:overflow-x-auto">
+            <div id="muscle-groups" class="flex justify-between mt-4 gap-4 lg:gap-0"></div>
+          </div>
+        </div>
+        <!-- Cards -->
+        <div class="px-5 py-3">
+          <div class="flex p-4 py-2 items-center bg-white rounded-xl">
+            <img src="src/img/search.svg" class="w-6" alt="">
+            <input type="text" class="p-1 text-sm w-full outline-0 ex-search" placeholder="جست‌‌وجو در حرکات">
+          </div>
+          <div id="exercise">
+
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="bg-[#F1F5F9] border-4 border-[#E2E8F0]  lg:rounded-r-none lg:border-r-0 p-4 overflow-y-auto rounded-b-2xl lg:rounded-l-2xl lg:rounded-t-none h-[500px] lg:h-auto print:h-auto print:rounded-2xl print:border-r-4">
+        <div class="flex justify-between">
+          <h3 class="text-lg flex gap-1" id="plan-title">برنامه‌ریزی هفتگی باشگاه </h3>
+          <div class="btns hidden">
+            <button id="delete-plan"
+              class="p-2 rounded-lg bg-red-700 text-white cursor-pointer hover:bg-red-600 transition-all duration-500">
+              <img class="rotate-45" src="src/img/svgexport-9.svg" alt="">
+            </button>
+
+            <button id="print-plan"
+              class="p-2 rounded-lg bg-green-700 text-white cursor-pointer hover:bg-green-600 transition-all duration-500">
+              <img src="src/img/download.svg" alt="">
+            </button>
+          </div>
+        </div>
+        <hr class="mt-2 border-t-[#E2E8F0]">
+
+        <div id="print-area" class="print:block">
+          <input type="text" id="athlete-name"
+            class="border-2 p-2 rounded-lg mt-4 text-gray-500 border-gray-500 outline-gray-500"
+            placeholder="نام و نام‌خانوادگی">
+
+          <select id="days-count"
+            class="border-2 p-2 px-4 rounded-lg mt-4 text-gray-500 border-gray-500 outline-gray-500">
+            <option value="days" selected>تعداد روز</option>
+            <option value="1">۱ روز</option>
+            <option value="2">۲ روز</option>
+            <option value="3">۳ روز</option>
+            <option value="4">۴ روز</option>
+            <option value="5">۵ روز</option>
+            <option value="6">۶ روز</option>
+          </select>
+
+          <div class="h-fit mt-2" id="plans">
+            <div id="days-tabs" class="flex gap-2 mt-4 print:hidden"></div>
+
+            <div id="workout-days"></div>
+
+            <p id="nothing" class="text-gray-500 text-center text-sm">
+              چیزی برای نمایش وجود ندارد!
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+    <div class="bg-[#F1F5F9] border-4 border-[#E2E8F0] p-4 mt-10 overflow-y-auto rounded-2xl print:hidden">
+      <h3 class="text-lg">لیست ورزشکاران</h3>
+      <hr class="mt-2 border-t-[#E2E8F0]">
+
+      <div class="flex p-4 py-2 items-center bg-white rounded-xl mt-4">
+        <img src="src/img/search.svg" class="w-6" alt="">
+        <input type="text" class="p-1 text-sm w-full outline-0 athlete-search" placeholder="جست‌‌وجو در ورزشکاران">
+      </div>
+      <div id="saved-plans-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-5">
+      </div>
+    </div>
+
+    <p class="text-center font-light mt-4 opacity-50 text-[12px] print:hidden" dir="ltr">Built pixel by pixel by Mobin
+      Nayebizade 💙
+    </p>
+  </section>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+
+</html>
