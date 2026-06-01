@@ -1,29 +1,37 @@
 # Gym Workout Planner
 
-A modern workout planning application for fitness coaches and gyms. Create workout programs using drag & drop, manage athletes, save plans locally, and print professional workout sheets.
+A modern workout planning application designed for fitness coaches, personal trainers, and gym owners.
+
+This application allows coaches to create professional workout programs using a simple drag-and-drop interface, organize exercises by muscle groups, manage athletes, and print workout plans.
+
+## 🌐 Live Demo
+
+https://gym.mobinnz.ir
+
+---
 
 ## ✨ Features
 
 * Drag & Drop workout builder
-* Create workout plans for multiple training days
+* Create multi-day workout plans
 * Exercise categorization by muscle groups
-* Search exercises instantly
-* Save athlete workout plans
-* Print-ready workout sheets
+* Fast exercise search
+* Athlete workout management
+* Print-friendly workout sheets
 * Coach/Gym branding support
-* Responsive design
-* Local storage support
-* Persian (RTL) interface
+* Responsive user interface
+* Local data storage
+* RTL (Persian) support
 
 ---
 
-## 📋 Available Muscle Groups
+## 🏋️ Available Training Categories
 
 * Chest
+* Back
+* Shoulders
 * Arms
 * Legs
-* Shoulders
-* Back
 * Abs
 
 ---
@@ -32,72 +40,25 @@ A modern workout planning application for fitness coaches and gyms. Create worko
 
 * HTML5
 * CSS3
-* JavaScript (Vanilla JS)
+* JavaScript (ES6+)
+* Vite
+* Tailwind CSS
 * LocalStorage API
 * Drag & Drop API
-* Tailwind CSS
-
----
-
-## 🎯 Main Functionalities
-
-### Workout Builder
-
-Create customized workout plans by dragging exercises into training days.
-
-### Athlete Management
-
-Store athlete workout plans locally and access them anytime.
-
-### Exercise Search
-
-Quickly search exercises from the available exercise library.
-
-### Printing Support
-
-Generate clean printable workout sheets for athletes.
-
-### Coach Branding
-
-Display gym or coach name on workout plans.
 
 ---
 
 ## 📸 Screenshots
 
-Add screenshots here after uploading them to the repository.
+### Dashboard
 
-```md
 ![Dashboard](screenshots/dashboard.png)
-```
 
----
+### Workout Builder
 
-## 🛠 Installation
+![Workout Builder](screenshots/workout-builder.png)
 
-Clone the repository:
-
-```bash
-git clone https://github.com/mobindevn/gym-workout-planner.git
-```
-
-Open the project:
-
-```bash
-cd gym-workout-planner
-```
-
-Run with any local server:
-
-```bash
-npx serve
-```
-
-or simply open:
-
-```text
-index.html
-```
+> Replace image names with your actual screenshot filenames.
 
 ---
 
@@ -106,40 +67,93 @@ index.html
 ```text
 gym-workout-planner/
 │
-├── index.html
-├── assets/
-│   ├── index.js
-│   ├── style.css
-│   └── fonts/
+├── public/
+├── screenshots/
+├── src/
 │
+├── index.html
+├── package.json
+├── package-lock.json
+├── vite.config.ts
+├── .gitignore
+├── LICENSE
 └── README.md
 ```
 
 ---
 
-## 💡 Future Improvements
+## ⚙️ Installation
 
-* Cloud database integration
-* User authentication
-* Export PDF feature
-* Exercise image library
-* Online athlete profiles
-* Workout history tracking
-* Nutrition plan module
+Clone the repository:
+
+```bash
+git clone https://github.com/MobinDevN/gym-workout-planner.git
+```
+
+Navigate to project folder:
+
+```bash
+cd gym-workout-planner
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run development server:
+
+```bash
+npm run dev
+```
+
+---
+
+## 📦 Build Project
+
+Generate production build:
+
+```bash
+npm run build
+```
+
+Production files will be generated inside:
+
+```text
+dist/
+```
+
+Preview production build:
+
+```bash
+npm run preview
+```
+
+---
+
+## 🎯 Use Cases
+
+* Fitness Coaches
+* Personal Trainers
+* Gym Owners
+* Sports Academies
+* Workout Program Design
 
 ---
 
 ## 👨‍💻 Author
-
-Developed with ❤️ by
 
 **Mobin Nayebizade**
 
 Website:
 https://gym.mobinnz.ir
 
+GitHub:
+https://github.com/MobinDevN
+
 ---
 
 ## 📄 License
 
-This project is released under the MIT License.
+This project is licensed under the MIT License.
